@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Pusula Gayrimenkul — Elazığ, Malatya ve Tunceli'de güvenilir emlak danışmanlığı. Satılık ve kiralık daire, dükkan, ofis, arsa ve tarla ilanları." />
+    <title>Pusula Gayrimenkul | Elazığ, Malatya, Tunceli Emlak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="#" class="navbar__logo">
+                <span class="logo-icon">🧭</span>
+                <span class="logo-text">Pusula<span class="logo-accent">Gayrimenkul</span></span>
+            </a>
+            <nav class="navbar__links" id="navLinks">
+                <a href="#ilanlar">İlanlar</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+                <a href="#hizmetler">Hizmetler</a>
+                <a href="#yorumlar">Referanslar</a>
+                <a href="#iletisim">İletişim</a>
+
+            </nav>
+            <div class="navbar__actions">
+                <a href="tel:+905536198164" class="btn btn--outline btn--sm">📞 (0553) 619 81 64</a>
+
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero__bg">
+            <img src="images/hero.png" alt="Lüks Konut" class="hero__img" />
+            <div class="hero__overlay"></div>
+        </div>
+        <div class="container hero__content">
+            <div class="hero__badge">✦ Türkiye'nin Güvenilir Emlak Markası</div>
+            <h1 class="hero__title">Hayalinizdeki Evi<br /><span class="hero__title--accent">Bulun</span></h1>
+            <p class="hero__subtitle">Güvenilir Gayrimenkul Danışmanlığı · 10+ Yıllık Deneyim</p>
+
+            <!-- Search Box -->
+            <div class="search-box" id="searchBox">
+                <div class="search-box__grid">
+                    <div class="search-field">
+                        <label for="il">📍 İl</label>
+                        <select id="il" name="il">
+                            <option value="">Şehir Seçin</option>
+                            <option value="elazığ">Elazığ</option>
+                            <option value="malatya">Malatya</option>
+                            <option value="tunceli">Tunceli</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="tip">🏠 Emlak Türü</label>
+                        <select id="tip" name="tip">
+                            <option value="">Emlak Türü Seçin</option>
+                            <option value="daire">Daire</option>
+                            <option value="dukkan">Dükkan</option>
+                            <option value="ofis">Ofis</option>
+                            <option value="arsa">Arsa</option>
+                            <option value="tarla">Tarla</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="minFiyat">💰 Min Fiyat</label>
+                        <select id="minFiyat" name="minFiyat">
+                            <option value="">Min Fiyat</option>
+                            <option>500.000 ₺</option>
+                            <option>1.000.000 ₺</option>
+                            <option>2.000.000 ₺</option>
+                            <option>5.000.000 ₺</option>
+                            <option>10.000.000 ₺</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="maxFiyat">💰 Max Fiyat</label>
+                        <select id="maxFiyat" name="maxFiyat">
+                            <option value="">Max Fiyat</option>
+                            <option>1.000.000 ₺</option>
+                            <option>2.500.000 ₺</option>
+                            <option>5.000.000 ₺</option>
+                            <option>10.000.000 ₺</option>
+                            <option>Üzeri</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn--gold btn--search" id="searchBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    İlanları Listele
+                </button>
+            </div>
+
+            <div class="hero__stats">
+                <div class="hero__stat"><span class="stat-num">10+</span><span class="stat-label">Yıllık Deneyim</span>
+                </div>
+            </div>
+        </div>
+        <a href="#ilanlar" class="hero__scroll" aria-label="Aşağı kaydır">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+        </a>
+    </section>
+
+    <!-- ===== ÖNE ÇIKAN İLANLAR ===== -->
+    <section class="section listings" id="ilanlar">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__tag">Öne Çıkan İlanlar</div>
+                <h2 class="section__title">Seçkin Gayrimenkuller</h2>
+                <p class="section__desc">Uzman ekibimiz tarafından özenle seçilmiş, en değerli mülkler</p>
+            </div>
+
+            <div class="listings__filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="satilik">Satılık</button>
+                <button class="filter-btn" data-filter="kiralik">Kiralık</button>
+                <button class="filter-btn" data-filter="daire">Daire</button>
+                <button class="filter-btn" data-filter="dukkan">Dükkan</button>
+                <button class="filter-btn" data-filter="ofis">Ofis</button>
+                <button class="filter-btn" data-filter="arsa">Arsa</button>
+                <button class="filter-btn" data-filter="tarla">Tarla</button>
+            </div>
+
+            <!-- Yükleniyor göstergesi -->
+            <div class="listings__loading" id="listingsLoading">
+                <div class="loading-spinner"></div>
+                <p>İlanlar yükleniyor...</p>
+            </div>
+
+            <!-- Hata mesajı -->
+            <div class="listings__error" id="listingsError" style="display:none;">
+                <p>⚠️ İlanlar şu an yüklenemiyor. Lütfen daha sonra tekrar deneyin.</p>
+            </div>
+
+            <div class="listings__grid" id="listingsGrid">
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- ===== HAKKIMIZDA ===== -->
+    <section class="section about" id="hakkimizda">
+        <div class="container about__inner">
+            <div class="about__visual">
+                <div class="about__img-wrap">
+                    <div class="about__img-logo-wrap">
+                        <img src="images/pusula-logo-clean.png" alt="Pusula Gayrimenkul Logo" class="about__logo-img" />
+                        <div class="about__img-badge">
+                            <span class="badge-num">10+</span>
+                            <span class="badge-text">Yıllık<br />Deneyim</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about__stats-grid">
+                    <div class="about__stat-card">
+                        <span class="about__stat-icon">🏙</span>
+                        <span class="about__stat-num" data-target="27">0</span>
+                        <span class="about__stat-label">İlçede Hizmet</span>
+                    </div>
+                    <div class="about__stat-card">
+                        <span class="about__stat-icon">😊</span>
+                        <span class="about__stat-num" data-target="500">0</span><span class="about__stat-plus">+</span>
+                        <span class="about__stat-label">Mutlu Müşteri</span>
+                    </div>
+                    <div class="about__stat-card">
+                        <span class="about__stat-icon">📍</span>
+                        <span class="about__stat-num" data-target="3">0</span>
+                        <span class="about__stat-label">Şehirde Hizmet</span>
+                    </div>
+                    <div class="about__stat-card">
+                        <span class="about__stat-icon">⭐</span>
+                        <span class="about__stat-num">4.9</span>
+                        <span class="about__stat-label">Müşteri Puanı</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about__content">
+                <div class="section__tag">Hakkımızda</div>
+                <h2 class="section__title">Güvenin Adresi,<br /><span class="text-gold">Pusula Gayrimenkul</span></h2>
+                <p class="about__text">
+                    2013 yılından bu yana Türkiye'nin önde gelen gayrimenkul danışmanlık firmalarından biri olarak
+                    hizmet vermekteyiz.
+                    Müşterilerimizin hayallerini gerçeğe dönüştürmek için çalışan uzman ekibimizle, satılık ve kiralık
+                    mülk arayışından
+                    yatırım danışmanlığına kadar geniş bir yelpazede profesyonel hizmet sunuyoruz.
+                </p>
+                <p class="about__text">
+                    Şeffaf, dürüst ve müşteri odaklı yaklaşımımızla her işlemde güveninizi kazanmayı önceliğimiz olarak
+                    belirliyoruz.
+                    Hukuki süreçlerden değerleme hizmetlerine kadar tüm aşamalarda yanınızdayız.
+                </p>
+                <div class="about__features">
+                    <div class="about__feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Lisanslı ve Sertifikalı Danışmanlar</span>
+                    </div>
+                    <div class="about__feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Hukuki Güvence ve Şeffaf Süreç</span>
+                    </div>
+                    <div class="about__feature">
+                        <span class="feature-icon">✓</span>
+                        <span>7/24 Müşteri Destek Hattı</span>
+                    </div>
+                    <div class="about__feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Ücretsiz Gayrimenkul Değerleme</span>
+                    </div>
+                </div>
+                <a href="#iletisim" class="btn btn--navy btn--lg">Bizimle İletişime Geçin</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HİZMETLER ===== -->
+    <section class="section services" id="hizmetler">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__tag">Hizmetlerimiz</div>
+                <h2 class="section__title">Size Nasıl Yardımcı Olabiliriz?</h2>
+                <p class="section__desc">Gayrimenkul sürecinizin her adımında profesyonel destek</p>
+            </div>
+
+            <div class="services__grid">
+                <div class="service-card">
+                    <div class="service-card__icon">🏠</div>
+                    <h3 class="service-card__title">Satılık Gayrimenkul</h3>
+                    <p class="service-card__desc">Daire, villa, arsa ve ticari mülk satışlarında uzman danışmanlık. En
+                        doğru fiyatla en hızlı satışı gerçekleştiriyoruz.</p>
+                    <a href="#iletisim" class="service-card__link">Daha Fazla Bilgi →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon">🔑</div>
+                    <h3 class="service-card__title">Kiralama Hizmeti</h3>
+                    <p class="service-card__desc">Konut ve ticari kiralama işlemlerinde güvenilir aracılık. Kira
+                        sözleşmelerinde hukuki güvence sağlıyoruz.</p>
+                    <a href="#iletisim" class="service-card__link">Daha Fazla Bilgi →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon">📊</div>
+                    <h3 class="service-card__title">Değerleme Hizmeti</h3>
+                    <p class="service-card__desc">SPK lisanslı değerleme uzmanlarımızla mülkünüzün gerçek piyasa
+                        değerini öğrenin. Ücretsiz ön değerleme.</p>
+                    <a href="#iletisim" class="service-card__link">Daha Fazla Bilgi →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon">💼</div>
+                    <h3 class="service-card__title">Yatırım Danışmanlığı</h3>
+                    <p class="service-card__desc">Gayrimenkul yatırımlarınızı en verimli şekilde yönetin. Portföy
+                        analizi ve yatırım stratejisi danışmanlığı.</p>
+                    <a href="#iletisim" class="service-card__link">Daha Fazla Bilgi →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MÜŞTERİ YORUMLARI ===== -->
+    <section class="section testimonials" id="yorumlar">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__tag">Referanslarımız</div>
+                <h2 class="section__title">Müşterilerimiz Ne Diyor?</h2>
+                <p class="section__desc">Binlerce mutlu müşterimizin deneyimleri</p>
+            </div>
+
+            <div class="testimonials__slider" id="testimonialsSlider">
+                <div class="testimonials__track" id="testimonialsTrack">
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Elazığ merkezdeki 3+1 dairemizi satmak için Pusula
+                            Gayrimenkul'a başvurduk. Beklediğimizden çok daha kısa sürede, istediğimiz fiyata sattılar.
+                            Tüm tapu işlemlerinde de yanımızda oldular. Gerçekten güvenilir bir ekip."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">MK</div>
+                            <div>
+                                <div class="testimonial-card__name">Murat Keskin</div>
+                                <div class="testimonial-card__role">Elazığ Merkez – Daire Satıcısı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Malatya'da kiralık dükkan arıyordum, birkaç günde ihtiyacıma
+                            uygun yer buldular. Kira sözleşmesinde herhangi bir sorun yaşamadım, her şey çok düzenliydi.
+                            Teşekkürler Pusula!"</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">HA</div>
+                            <div>
+                                <div class="testimonial-card__name">Hüseyin Arslan</div>
+                                <div class="testimonial-card__role">Malatya – Kiracı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Ağrı'dan Elazığ'a taşınıyorduk, şehri hiç tanımıyorduk.
+                            Danışmanımız hem mahalleleri anlattı hem de bütçemize uygun güzel bir daire buldu. Şimdi
+                            Elazığ'da çok mutluyuz!"</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">ZT</div>
+                            <div>
+                                <div class="testimonial-card__name">Zeynep Taşkın</div>
+                                <div class="testimonial-card__role">Elazığ – Kiracı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Tunceli'de bir tarlamızı satmak istedik. Arsa değerleme
+                            konusunda çok bilgilidiler ve piyasa fiyatının üstünde bir teklifle satışı kapattılar.
+                            Hakkınızı helal ediyoruz."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">AS</div>
+                            <div>
+                                <div class="testimonial-card__name">Ali Sarı</div>
+                                <div class="testimonial-card__role">Tunceli – Arsa Satıcısı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Elazığ Kovancılar'da yatırım amaçlı arsa almayı düşünüyordum.
+                            Pusula ekibi bölgenin gelişim planlarını ve imar durumunu tek tek anlattı. Sonunda harika
+                            bir parsel aldım, çok memnunum."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">EY</div>
+                            <div>
+                                <div class="testimonial-card__name">Emre Yıldız</div>
+                                <div class="testimonial-card__role">Elazığ Kovancılar – Yatırımcı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Babamdan kalan evi satmak çok duygusal bir süreçti. Pusula
+                            Gayrimenkul bu süreci hem hızlı hem de saygılı bir şekilde yönetti. İyi ki onlara güvendim."
+                        </p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">FD</div>
+                            <div>
+                                <div class="testimonial-card__name">Fatma Demirel</div>
+                                <div class="testimonial-card__role">Elazığ – Miras Mülkü Satışı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Malatya Battalgazi'de 2+1 bir daire aldım. Kat irtifakı, tapu
+                            devri, vergi işlemleri… hepsini sıfır sorunla hallettiler. Ayrıca ev aldıktan sonra da
+                            aradılar, memnuniyetimi sordular. Gerçek hizmet bu!"</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">OÇ</div>
+                            <div>
+                                <div class="testimonial-card__name">Oğuz Çelik</div>
+                                <div class="testimonial-card__role">Malatya Battalgazi – Daire Alıcısı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Kiralık konut arayışım bitmek bilmiyordu. Pusula'ya danıştım,
+                            aynı gün üç farklı seçenek sundular. İkinci gün anahtar elimdeydi. Bu hız inanılmaz!"</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">NB</div>
+                            <div>
+                                <div class="testimonial-card__name">Nilüfer Bulut</div>
+                                <div class="testimonial-card__role">Elazığ – Kiracı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Şirketimiz için Malatya'da uygun fiyatlı bir ofis arıyorduk.
+                            Lokasyon, metrekare, kira bedeli — tüm kriterlerimizi karşılayan yeri iki haftada buldular.
+                            Kurumsal hizmet anlayışları etkileyici."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">KA</div>
+                            <div>
+                                <div class="testimonial-card__name">Kemal Aydın</div>
+                                <div class="testimonial-card__role">Malatya – Kurumsal Kiracı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Elazığ'daki dairemizi defalarca gösterdik ama satamıyorduk.
+                            Pusula Gayrimenkul devraldıktan sonra sosyal medya ve online ilanlarla çok daha fazla kişiye
+                            ulaştılar. Bir ayda satış gerçekleşti."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">SÖ</div>
+                            <div>
+                                <div class="testimonial-card__name">Selma Öztürk</div>
+                                <div class="testimonial-card__role">Elazığ – Daire Satıcısı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Tunceli Pertek'te büyükbabamdan kalma bir tarlamızı
+                            değerlettirmek istedik. Sadece fiyatı değil, tarlanın imar durumunu ve satış potansiyelini
+                            de açıkladılar. Bu detaycılık çok değerliydi."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">RK</div>
+                            <div>
+                                <div class="testimonial-card__name">Remzi Kılıç</div>
+                                <div class="testimonial-card__role">Tunceli Pertek – Değerleme</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Ankara'dan Elazığ'a emekli olarak döndük. Şehirdeki fiyatları
+                            bilmiyorduk, piyasayı yanlış okuyabilirdik. Danışmanımız bize dürüstçe yol gösterdi, fazla
+                            para vermeden güzel bir ev aldık."</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">İD</div>
+                            <div>
+                                <div class="testimonial-card__name">İbrahim Doğan</div>
+                                <div class="testimonial-card__role">Elazığ – Emekli Alıcı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__stars">★★★★★</div>
+                        <p class="testimonial-card__text">"Malatya Yeşilyurt'ta hem uygun hem de güvenli bir kiralık
+                            daire bulmak zordu. Pusula'nın listeleyemediğim ilanlarına bakan danışmanım, bütçeme uygun
+                            mükemmel bir eşleşme yaptı. Tavsiye ederim!"</p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">BG</div>
+                            <div>
+                                <div class="testimonial-card__name">Büşra Güneş</div>
+                                <div class="testimonial-card__role">Malatya Yeşilyurt – Kiracı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="testimonials__controls">
+                <button class="testimonials__btn" id="prevBtn" aria-label="Önceki">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <div class="testimonials__dots" id="testimonialsDots"></div>
+                <button class="testimonials__btn" id="nextBtn" aria-label="Sonraki">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== İLETİŞİM ===== -->
+    <section class="section contact" id="iletisim">
+        <div class="container contact__inner">
+
+            <div class="contact__info">
+                <div class="section__tag">İletişim</div>
+                <h2 class="section__title">Hemen<br /><span class="text-gold">Ulaşın</span></h2>
+                <p class="contact__desc">Uzman danışmanlarımız size en kısa sürede dönüş yapacaktır.</p>
+
+                <div class="contact__phone-card">
+                    <div class="contact__phone-icon">📞</div>
+                    <div>
+                        <div class="contact__phone-label">7/24 Danışma Hattı</div>
+                        <a href="tel:+905536198164" class="contact__phone-num">(0553) 619 81 64</a>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/905536198164" target="_blank" rel="noopener noreferrer"
+                    style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-weight:700;font-size:0.95rem;padding:14px 24px;border-radius:50px;text-decoration:none;margin-top:12px;box-shadow:0 4px 16px rgba(37,211,102,.3);transition:transform .2s,box-shadow .2s;"
+                    onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(37,211,102,.4)'"
+                    onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(37,211,102,.3)'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                        <path
+                            d="M12 0C5.373 0 0 5.373 0 12c0 2.12.554 4.112 1.523 5.84L.057 23.882l6.22-1.433A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.584-.49-5.088-1.346l-.363-.214-3.692.851.88-3.593-.237-.374A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                    </svg>
+                    WhatsApp'tan Yazın
+                </a>
+
+                <div class="contact__details">
+                    <div class="contact__detail">
+                        <span class="contact__detail-icon">📍</span>
+                        <div>
+                            <strong>Adres</strong>
+                            <p>İzzetpaşa Mah. Hacı Tevfik Efendi Sk.<br />Bora Atalar İş Merkezi No:2 İç Kapı
+                                No:11<br />Elazığ</p>
+                        </div>
+                    </div>
+                    <div class="contact__detail">
+                        <span class="contact__detail-icon">✉️</span>
+                        <div>
+                            <strong>E-Posta</strong>
+                            <p>info@pusulagayrimenkul.com.tr</p>
+                        </div>
+                    </div>
+                    <div class="contact__detail">
+                        <span class="contact__detail-icon">🕐</span>
+                        <div>
+                            <strong>Çalışma Saatleri</strong>
+                            <p>Pzt – Cmt: 09:00 – 19:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Harita — Pusula Gayrimenkul Gerçek Konumu -->
+                <div class="contact__map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d408!2d39.2216889!3d38.6761774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4076c1005106f6c3%3A0xca37a3d13741f1!2sPusula%20Gayrimenkul!5e0!3m2!1str!2str!4v1740225000000!5m2!1str!2str"
+                        width="100%" height="250" style="border:0; border-radius:14px; display:block;"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Pusula Gayrimenkul Konum - İzzetpaşa Mah. Elazığ">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer__top">
+            <div class="container footer__top-inner">
+                <div class="footer__brand">
+                    <a href="#" class="navbar__logo footer__logo">
+                        <span class="logo-icon">🧭</span>
+                        <span class="logo-text">Pusula<span class="logo-accent">Gayrimenkul</span></span>
+                    </a>
+                    <p class="footer__tagline">Güvenilir Gayrimenkul Danışmanlığı<br />2013'ten Bu Yana</p>
+                    <div class="footer__social">
+                        <a href="#" class="social-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__links-group">
+                    <h4 class="footer__links-title">Hızlı Linkler</h4>
+                    <ul class="footer__links">
+                        <li><a href="#ilanlar">Satılık İlanlar</a></li>
+                        <li><a href="#ilanlar">Kiralık İlanlar</a></li>
+                        <li><a href="#hakkimizda">Hakkımızda</a></li>
+                        <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+                        <li><a href="#yorumlar">Referanslar</a></li>
+                        <li><a href="#iletisim">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__links-group">
+                    <h4 class="footer__links-title">Hizmetler</h4>
+                    <ul class="footer__links">
+                        <li><a href="#hizmetler">Satılık Gayrimenkul</a></li>
+                        <li><a href="#hizmetler">Kiralama Hizmeti</a></li>
+                        <li><a href="#hizmetler">Değerleme Hizmeti</a></li>
+                        <li><a href="#hizmetler">Yatırım Danışmanlığı</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__links-group">
+                    <h4 class="footer__links-title">İletişim</h4>
+                    <ul class="footer__contact-list">
+                        <li>📍 İzzetpaşa Mah. Hacı Tevfik Efendi Sk.<br />Bora Atalar İş Merkezi No:2 İç Kapı No:11,
+                            Elazığ</li>
+                        <li>📞 <a href="tel:+905536198164">(0553) 619 81 64</a></li>
+                        <li>
+                            <a href="https://wa.me/905536198164" target="_blank" rel="noopener noreferrer"
+                                style="display:inline-flex;align-items:center;gap:6px;color:#25D366;font-weight:600;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                                    <path
+                                        d="M12 0C5.373 0 0 5.373 0 12c0 2.12.554 4.112 1.523 5.84L.057 23.882l6.22-1.433A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.584-.49-5.088-1.346l-.363-.214-3.692.851.88-3.593-.237-.374A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                                </svg>
+                                WhatsApp'tan Yaz
+                            </a>
+                        </li>
+                        <li>✉️ <a href="mailto:otokiralamapusula@gmail.com">otokiralamapusula@gmail.com</a></li>
+                        <li>🕐 Pzt – Cmt: 09:00 – 19:00</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <div class="container footer__bottom-inner">
+                <p>© 2025 Pusula Gayrimenkul. Tüm hakları saklıdır.</p>
+                <div class="footer__bottom-links">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Koşulları</a>
+                    <a href="#">KVKK</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SİTE HAKKINDA ŞERİDİ ===== -->
+    <div style="background:#0a0f1e;padding:14px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.06);">
+        <p style="margin:0;font-size:13px;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;">
+            Bu site profesyonel web geliştirme hizmeti kapsamında hazırlanmıştır.
+            &nbsp;·&nbsp;
+            <a href="mailto:gungorhuseyin3351@gmail.com"
+                style="color:#6b7280;text-decoration:none;font-weight:400;transition:color .2s;"
+                onmouseover="this.style.color='#9ca3af'"
+                onmouseout="this.style.color='#6b7280'">gungorhuseyin3351@gmail.com</a>
+        </p>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Yukarı çık">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal" id="modalCard">
+
+            <!-- Header -->
+            <div class="modal__header">
+                <div class="modal__header-brand">
+                    <span class="modal__logo-icon">🧭</span>
+                    <div>
+                        <div class="modal__logo-text">Pusula<span class="modal__logo-accent">Gayrimenkul</span></div>
+                        <div class="modal__logo-sub">Yönetim Sistemi</div>
+                    </div>
+                </div>
+                <button class="modal__close" id="modalClose" aria-label="Kapat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="modal__divider"></div>
+
+            <!-- Body -->
+            <div class="modal__body">
+                <h2 class="modal__title" id="modalTitle">Yönetim Paneli Girişi</h2>
+                <p class="modal__subtitle">Yetkili personel girişi. Lütfen kimlik bilgilerinizi girin.</p>
+
+                <div class="modal__security-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Güvenli SSL Bağlantısı
+                </div>
+
+                <form class="modal__form" id="loginForm" novalidate>
+                    <div class="modal__form-group">
+                        <label for="loginEmail">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            E-posta Adresi
+                        </label>
+                        <input type="email" id="loginEmail" name="loginEmail"
+                            placeholder="yonetici@pusulagayrimenkul.com.tr" autocomplete="email" required />
+                        <span class="modal__field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="modal__form-group">
+                        <label for="loginPassword">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            Şifre
+                        </label>
+                        <div class="modal__password-wrap">
+                            <input type="password" id="loginPassword" name="loginPassword" placeholder="••••••••••••"
+                                autocomplete="current-password" required />
+                            <button type="button" class="modal__toggle-pw" id="togglePw" aria-label="Şifreyi göster">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="modal__field-error" id="passwordError"></span>
+                    </div>
+
+                    <div class="modal__form-row">
+                        <label class="modal__checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="rememberMe" />
+                            <span class="modal__checkbox-custom"></span>
+                            Beni Hatırla
+                        </label>
+                        <a href="#" class="modal__forgot">Şifremi Unuttum?</a>
+                    </div>
+
+                    <button type="submit" class="modal__submit" id="loginSubmit">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                            <polyline points="10 17 15 12 10 7" />
+                            <line x1="15" y1="12" x2="3" y2="12" />
+                        </svg>
+                        Giriş Yap
+                    </button>
+
+                    <div class="modal__error" id="loginError"></div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal__footer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Bu alan yalnızca yetkili personele açıktır.
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

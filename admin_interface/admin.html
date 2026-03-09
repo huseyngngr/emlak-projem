@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusula Gayrimenkul | Admin Paneli</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo">
+        <span class="logo-icon">🧭</span>
+        <div class="logo-text">
+          <span class="logo-name">Pusula</span>
+          <span class="logo-sub">Gayrimenkul Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="#" class="nav-item active" data-page="ilanlar">
+            <span class="nav-icon"><i class="fa-solid fa-list-ul"></i></span>
+            <span class="nav-label">İlanlar</span>
+            <span class="nav-indicator"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-page="ilan-ekle">
+            <span class="nav-icon"><i class="fa-solid fa-plus-circle"></i></span>
+            <span class="nav-label">İlan Ekle</span>
+            <span class="nav-indicator"></span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="nav-item" data-page="ayarlar">
+            <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+            <span class="nav-label">Ayarlar</span>
+            <span class="nav-indicator"></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item logout-btn">
+        <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+        <span class="nav-label">Çıkış</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-wrapper">
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="page-title-wrap">
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <p class="page-breadcrumb" id="pageBreadcrumb">Ana Sayfa / Dashboard</p>
+        </div>
+      </div>
+      <div class="header-right">
+
+      </div>
+    </header>
+
+    <!-- ===== PAGE: İLANLAR ===== -->
+    <main class="page-content" id="page-ilanlar">
+      <div class="content-inner">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>Tüm İlanlar</h3>
+            <div class="header-actions">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="İlan ara..." id="searchInput" />
+              </div>
+              <select class="filter-select" id="filterType">
+                <option value="">Tümü</option>
+                <option value="Satılık">Satılık</option>
+                <option value="Kiralık">Kiralık</option>
+              </select>
+              <a href="#" class="btn-primary" data-page="ilan-ekle">
+                <i class="fa-solid fa-plus"></i> Yeni İlan
+              </a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="listingsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>İlan Başlığı</th>
+                  <th>Tür</th>
+                  <th>Fiyat</th>
+                  <th>Durum</th>
+                  <th>Tarih</th>
+                  <th>İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="listingsBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo">Toplam 0 ilan</span>
+            <div class="pagination">
+              <button class="page-btn" id="prevPage"><i class="fa-solid fa-chevron-left"></i></button>
+              <span class="page-num" id="pageNum">1 / 1</span>
+              <button class="page-btn" id="nextPage"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== PAGE: İLAN EKLE ===== -->
+    <main class="page-content hidden" id="page-ilan-ekle">
+      <div class="content-inner">
+        <div class="form-grid">
+          <div class="form-main">
+            <div class="section-card">
+              <div class="section-header">
+                <h3>İlan Bilgileri</h3>
+              </div>
+              <form id="addListingForm" class="listing-form">
+                <div class="form-group">
+                  <label for="ilanBaslik">İlan Başlığı <span class="req">*</span></label>
+                  <input type="text" id="ilanBaslik" placeholder="Örn: Kadıköy 3+1 Daire" />
+                </div>
+                <div class="form-group">
+                  <label for="ilanAciklama">Açıklama <span class="req">*</span></label>
+                  <textarea id="ilanAciklama" rows="5" placeholder="İlan hakkında detaylı bilgi girin..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="fiyatTipi">Fiyat Tipi</label>
+                  <select id="fiyatTipi" onchange="toggleFiyatAlani(this.value)">
+                    <option value="normal">Fiyat Gir</option>
+                    <option value="Kat Karşılığı">Kat Karşılığı</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ilanFiyat">Fiyat (₺) <span class="req" id="fiyatReq">*</span></label>
+                    <div class="input-icon-wrap">
+                      <i class="fa-solid fa-turkish-lira-sign"></i>
+                      <input type="text" id="ilanFiyat" placeholder="0" inputmode="numeric"
+                        oninput="formatFiyat(this)" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="ilanMetrekare">Metrekare (m²) <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                      <i class="fa-solid fa-ruler-combined"></i>
+                      <input type="number" id="ilanMetrekare" placeholder="0" />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ilanTur">İlan Türü <span class="req">*</span></label>
+                    <select id="ilanTur" onchange="toggleArsaTarlaAlanlari(this.value)">
+                      <option value="">Seçiniz</option>
+                      <option>Daire</option>
+                      <option>Dükkan</option>
+                      <option>Ofis</option>
+                      <option>Arsa</option>
+                      <option>Tarla</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ilanKategori">Kategori <span class="req">*</span></label>
+                    <select id="ilanKategori">
+                      <option value="">Seçiniz</option>
+                      <option>Satılık</option>
+                      <option>Kiralık</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row" id="rowOdaSehir">
+                  <div class="form-group">
+                    <label for="ilanSehir">Şehir</label>
+                    <select id="ilanSehir">
+                      <optgroup label="Elazığ">
+                        <option>Elazığ / Merkez</option>
+                        <option>Elazığ / Kovancılar</option>
+                        <option>Elazığ / Karakoçan</option>
+                        <option>Elazığ / Keban</option>
+                        <option>Elazığ / Baskil</option>
+                        <option>Elazığ / Maden</option>
+                        <option>Elazığ / Palu</option>
+                        <option>Elazığ / Sivrice</option>
+                      </optgroup>
+                      <optgroup label="Malatya">
+                        <option>Malatya / Merkez (Battalgazi)</option>
+                        <option>Malatya / Yeşilyurt</option>
+                        <option>Malatya / Akçadağ</option>
+                        <option>Malatya / Darende</option>
+                        <option>Malatya / Hekimhan</option>
+                        <option>Malatya / Kale</option>
+                        <option>Malatya / Yazıhan</option>
+                      </optgroup>
+                      <optgroup label="Tunceli">
+                        <option>Tunceli / Merkez</option>
+                        <option>Tunceli / Çemişgezek</option>
+                        <option>Tunceli / Hozat</option>
+                        <option>Tunceli / Mazgirt</option>
+                        <option>Tunceli / Ovacık</option>
+                        <option>Tunceli / Pertek</option>
+                        <option>Tunceli / Pülümür</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ilanOda">Oda Sayısı</label>
+                    <select id="ilanOda">
+                      <option>Stüdyo</option>
+                      <option>1+1</option>
+                      <option>2+1</option>
+                      <option>3+1</option>
+                      <option>4+1</option>
+                      <option>5+1 ve üzeri</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row" id="rowBinaYasBanyo">
+                  <div class="form-group">
+                    <label for="ilanBinaYas">Bina Yaşı</label>
+                    <select id="ilanBinaYas">
+                      <option value="">Seçiniz</option>
+                      <option value="0">Sıfır / Yeni Bina</option>
+                      <option value="1-5">1 – 5 Yıl</option>
+                      <option value="6-10">6 – 10 Yıl</option>
+                      <option value="11-15">11 – 15 Yıl</option>
+                      <option value="16-20">16 – 20 Yıl</option>
+                      <option value="21-30">21 – 30 Yıl</option>
+                      <option value="31+">31 Yıl ve Üzeri</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ilanBanyo">Banyo Sayısı</label>
+                    <select id="ilanBanyo">
+                      <option value="">Seçiniz</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3+</option>
+                    </select>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="form-side">
+            <!-- Image Upload -->
+            <div class="section-card">
+              <div class="section-header">
+                <h3>Görsel Yükleme</h3>
+              </div>
+              <div class="upload-area" id="uploadArea">
+                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <p class="upload-title">Görsel Yükleyin</p>
+                <p class="upload-sub">PNG, JPG veya WEBP — Maks. 10MB</p>
+                <input type="file" id="fileInput" accept="image/*" multiple hidden />
+                <button class="btn-outline" onclick="document.getElementById('fileInput').click()">
+                  <i class="fa-solid fa-folder-open"></i> Dosya Seç
+                </button>
+              </div>
+              <div class="uploaded-previews" id="uploadedPreviews"></div>
+            </div>
+
+            <!-- Status -->
+            <div class="section-card">
+              <div class="section-header">
+                <h3>Yayın Durumu</h3>
+              </div>
+              <div class="status-options">
+                <label class="radio-option selected" data-val="aktif">
+                  <input type="radio" name="ilanDurum" value="aktif" checked hidden />
+                  <span class="radio-dot"></span>
+                  <div>
+                    <strong>Aktif</strong>
+                    <p>İlan hemen yayınlanır</p>
+                  </div>
+                </label>
+                <label class="radio-option" data-val="taslak">
+                  <input type="radio" name="ilanDurum" value="taslak" hidden />
+                  <span class="radio-dot"></span>
+                  <div>
+                    <strong>Taslak</strong>
+                    <p>İlan kaydedilir, yayınlanmaz</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" onclick="resetForm()">
+                <i class="fa-solid fa-rotate-left"></i> Sıfırla
+              </button>
+              <button type="button" class="btn-primary" onclick="submitForm()">
+                <i class="fa-solid fa-floppy-disk"></i> İlanı Kaydet
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+
+    <!-- ===== PAGE: AYARLAR ===== -->
+    <main class="page-content hidden" id="page-ayarlar">
+      <div class="content-inner">
+        <div class="settings-grid">
+          <div class="section-card">
+            <div class="section-header">
+              <h3>Şifre Değiştir</h3>
+            </div>
+            <div class="form-group">
+              <label>Mevcut Şifre</label>
+              <input type="password" id="currentPassword" placeholder="••••••••" />
+            </div>
+            <div class="form-group">
+              <label>Yeni Şifre</label>
+              <input type="password" id="newPassword" placeholder="••••••••" />
+            </div>
+            <div class="form-group">
+              <label>Şifre Tekrar</label>
+              <input type="password" id="confirmPassword" placeholder="••••••••" />
+            </div>
+            <div class="form-actions" style="margin-top:1.5rem">
+              <button class="btn-primary" onclick="changePassword()"><i class="fa-solid fa-lock"></i> Güncelle</button>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </main>
+
+  </div><!-- /main-wrapper -->
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">İşlem başarılı!</span>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal-box">
+      <div class="modal-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3>İlanı Sil</h3>
+      <p>Bu ilanı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">İptal</button>
+        <button class="btn-danger" onclick="confirmDelete()">Evet, Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>

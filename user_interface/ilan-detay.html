@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pusula Gayrimenkul ilan detay sayfası. Mülk hakkında tüm bilgilere ulaşın." />
+    <title>İlan Detayı | Pusula Gayrimenkul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ilan-detay.css" />
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR (Ana sayfayla aynı) ===== -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="index.html" class="navbar__logo">
+                <span class="logo-icon">🧭</span>
+                <span class="logo-text">Pusula<span class="logo-accent">Gayrimenkul</span></span>
+            </a>
+            <nav class="navbar__links" id="navLinks">
+                <a href="index.html#ilanlar">İlanlar</a>
+                <a href="index.html#hakkimizda">Hakkımızda</a>
+                <a href="index.html#hizmetler">Hizmetler</a>
+                <a href="index.html#yorumlar">Referanslar</a>
+                <a href="index.html#iletisim">İletişim</a>
+                <button class="btn btn--login btn--login--mobile" id="loginBtnMobile" aria-label="Giriş Yap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                    </svg>
+                    Giriş Yap
+                </button>
+            </nav>
+            <div class="navbar__actions">
+                <a href="tel:+905536198164" class="btn btn--outline btn--sm">📞 (0553) 619 81 64</a>
+                <button class="btn btn--login" id="loginBtn" aria-label="Giriş Yap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                    </svg>
+                    Giriş Yap
+                </button>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <div class="detail-breadcrumb">
+        <div class="container">
+            <a href="index.html">Ana Sayfa</a>
+            <span>›</span>
+            <a href="index.html#ilanlar">İlanlar</a>
+            <span>›</span>
+            <span id="breadcrumbTitle">İlan Detayı</span>
+        </div>
+    </div>
+
+    <!-- ===== MAIN DETAIL ===== -->
+    <main class="detail-main">
+        <div class="container">
+            <div class="detail-grid">
+
+                <!-- LEFT COLUMN -->
+                <div class="detail-left">
+
+                    <!-- Gallery -->
+                    <div class="gallery" id="gallery">
+                        <div class="gallery__main">
+                            <img src="" alt="İlan Görseli" class="gallery__main-img" id="mainImg" />
+                            <span class="gallery__badge" id="galleryBadge">Satılık</span>
+                            <button class="gallery__fav" id="favBtn" aria-label="Favorilere ekle">♡</button>
+                        </div>
+                        <div class="gallery__thumbs" id="thumbs"></div>
+                    </div>
+
+                    <!-- Title & meta -->
+                    <div class="detail-title-row">
+                        <div>
+                            <h1 class="detail-title" id="detailTitle">Yükleniyor...</h1>
+                            <div class="detail-location" id="detailLocation">
+                                <span>📍</span><span id="locationText"></span>
+                            </div>
+                        </div>
+                        <div class="detail-price-box">
+                            <div class="detail-price" id="detailPrice">—</div>
+                            <div class="detail-price-note" id="detailPriceNote"></div>
+                        </div>
+                    </div>
+
+                    <!-- Specs -->
+                    <div class="detail-specs" id="detailSpecs"></div>
+
+                    <!-- Description -->
+                    <div class="detail-section">
+                        <h2 class="detail-section-title">İlan Açıklaması</h2>
+                        <p class="detail-desc" id="detailDesc"></p>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="detail-section">
+                        <h2 class="detail-section-title">Özellikler</h2>
+                        <div class="detail-features" id="detailFeatures"></div>
+                    </div>
+
+
+                </div><!-- /detail-left -->
+
+                <!-- RIGHT COLUMN: Danışman & Form -->
+                <aside class="detail-right">
+                    <div class="advisor-card" id="advisorCard">
+                        <div class="advisor-card__header">
+                            <div class="advisor-avatar">AG</div>
+                            <div>
+                                <div class="advisor-name">Ahmet Güngör</div>
+                                <div class="advisor-title">Gayrimenkul Danışmanı</div>
+                                <div class="advisor-rating">⭐⭐⭐⭐⭐ <span>4.9</span></div>
+                            </div>
+                        </div>
+                        <a href="tel:+905536198164" class="advisor-phone-btn">
+                            📞 Hemen Ara — (0553) 619 81 64
+                        </a>
+                        <a href="https://wa.me/905536198164" target="_blank" class="advisor-whatsapp-btn">
+                            🟢 WhatsApp ile Mesaj Gönder
+                        </a>
+
+
+                    </div>
+
+                    <!-- Similar listings -->
+                    <div class="similar-section">
+                        <h3 class="similar-title">Benzer İlanlar</h3>
+                        <div class="similar-list" id="similarList"></div>
+                    </div>
+                </aside>
+
+            </div><!-- /detail-grid -->
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer__top">
+            <div class="container footer__top-inner">
+                <div class="footer__brand">
+                    <a href="index.html" class="navbar__logo footer__logo">
+                        <span class="logo-icon">🧭</span>
+                        <span class="logo-text">Pusula<span class="logo-accent">Gayrimenkul</span></span>
+                    </a>
+                    <p class="footer__tagline">Güvenilir Gayrimenkul Danışmanlığı<br />2013'ten Bu Yana</p>
+                </div>
+                <div class="footer__links-group">
+                    <h4 class="footer__links-title">Hızlı Linkler</h4>
+                    <ul class="footer__links">
+                        <li><a href="index.html#ilanlar">Satılık İlanlar</a></li>
+                        <li><a href="index.html#ilanlar">Kiralık İlanlar</a></li>
+                        <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+                        <li><a href="index.html#hizmetler">Hizmetlerimiz</a></li>
+                        <li><a href="index.html#iletisim">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="footer__links-group">
+                    <h4 class="footer__links-title">İletişim</h4>
+                    <ul class="footer__contact-list">
+                        <li>📍 İzzetpaşa Mah. Hacı Tevfik Efendi Sk.<br />Bora Atalar İş Merkezi No:2 İç Kapı No:11,
+                            Elazığ</li>
+                        <li>📞 <a href="tel:+905536198164">(0553) 619 81 64</a></li>
+                        <li>✉️ <a href="mailto:info@pusulagayrimenkul.com.tr">info@pusulagayrimenkul.com.tr</a></li>
+                        <li>🕐 Pzt – Cmt: 09:00 – 19:00</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="container footer__bottom-inner">
+                <p>© 2025 Pusula Gayrimenkul. Tüm hakları saklıdır.</p>
+                <div class="footer__bottom-links">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Koşulları</a>
+                    <a href="#">KVKK</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Yukarı çık">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tam ekran görsel">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Kapat">✕</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Önceki">&#8249;</button>
+        <div class="lightbox__img-wrap">
+            <img src="" alt="Tam ekran görsel" class="lightbox__img" id="lightboxImg" />
+        </div>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Sonraki">&#8250;</button>
+        <div class="lightbox__counter" id="lightboxCounter">1 / 1</div>
+    </div>
+
+    <script src="ilan-detay.js"></script>
+</body>
+
+</html>

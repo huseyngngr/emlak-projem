@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yönetici Girişi — Pusula Gayrimenkul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f172a 100%);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Arka plan efekti */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 40%, rgba(74, 144, 226, .15) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 70%, rgba(212, 175, 55, .08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            width: 420px;
+            background: rgba(255, 255, 255, .04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            padding: 48px 40px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, .5);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #4a90e2, #d4af37);
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .logo p {
+            color: rgba(255, 255, 255, .45);
+            font-size: .8rem;
+            margin-top: 4px;
+        }
+
+        /* Steps */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step-title {
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .step-desc {
+            color: rgba(255, 255, 255, .5);
+            font-size: .82rem;
+            margin-bottom: 28px;
+            line-height: 1.55;
+        }
+
+        label {
+            display: block;
+            color: rgba(255, 255, 255, .7);
+            font-size: .82rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 10px;
+            color: #fff;
+            font-size: .95rem;
+            padding: 13px 16px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, .3);
+        }
+
+        input:focus {
+            border-color: rgba(74, 144, 226, .7);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, .18);
+        }
+
+        /* OTP kutucukları */
+        .otp-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .otp-digit {
+            width: 52px;
+            height: 58px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            padding: 0;
+            border-radius: 12px;
+        }
+
+        .btn {
+            margin-top: 22px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: #fff;
+            transition: opacity .2s, transform .1s;
+        }
+
+        .btn:hover {
+            opacity: .9;
+        }
+
+        .btn:active {
+            transform: scale(.98);
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .error {
+            margin-top: 14px;
+            background: rgba(239, 68, 68, .12);
+            border: 1px solid rgba(239, 68, 68, .3);
+            color: #fca5a5;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: .82rem;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .success {
+            text-align: center;
+            color: rgba(255, 255, 255, .6);
+            font-size: .82rem;
+            margin-top: 14px;
+        }
+
+        .success strong {
+            color: #86efac;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: rgba(255, 255, 255, .4);
+            font-size: .78rem;
+            cursor: pointer;
+            text-decoration: underline;
+            background: none;
+            border: none;
+        }
+
+        .back-link:hover {
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .timer {
+            text-align: center;
+            color: rgba(255, 255, 255, .4);
+            font-size: .78rem;
+            margin-top: 10px;
+        }
+
+        .timer span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="logo">
+            <div class="logo-icon">🏠</div>
+            <h1>Pusula Gayrimenkul</h1>
+            <p>Yönetici Girişi</p>
+        </div>
+
+        <!-- ADIM 1: Şifre -->
+        <div class="step active" id="step1">
+            <div class="step-title">Giriş Şifresi</div>
+            <div class="step-desc">Yönetici şifrenizi girin. Doğrulama kodu e-posta adresinize gönderilecektir.</div>
+            <label>Şifre</label>
+            <input type="password" id="adminPassword" placeholder="••••••••" autocomplete="current-password" />
+            <button class="btn" id="btnStep1" onclick="doStep1()">Devam Et →</button>
+            <div class="error" id="err1"></div>
+        </div>
+
+        <!-- ADIM 2: OTP -->
+        <div class="step" id="step2">
+            <div class="step-title">E-posta Doğrulaması</div>
+            <div class="step-desc" id="otpDesc">E-posta adresinize gönderilen 6 haneli kodu girin.</div>
+            <div class="otp-group" id="otpGroup">
+                <input class="otp-digit" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+                <input class="otp-digit" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+                <input class="otp-digit" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+                <input class="otp-digit" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+                <input class="otp-digit" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+                <input class="otp-digit" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            </div>
+            <div class="timer">Kod geçerlilik süresi: <span id="countdown">05:00</span></div>
+            <button class="btn" id="btnStep2" onclick="doStep2()">Giriş Yap ✓</button>
+            <div class="error" id="err2"></div>
+            <div style="text-align:center">
+                <button class="back-link" onclick="backToStep1()">← Geri Dön</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API: backend sunucusu port 5000
+        const API = 'http://localhost:5000/api/auth';
+        let timerInterval = null;
+
+        /* ── OTP Kutuları: otomatik tab geçişi ── */
+        document.querySelectorAll('.otp-digit').forEach((input, i, arr) => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.replace(/\D/g, '');
+                e.target.value = val.slice(-1);
+                if (val && i < arr.length - 1) arr[i + 1].focus();
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && i > 0) arr[i - 1].focus();
+            });
+            input.addEventListener('paste', (e) => {
+                const paste = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+                arr.forEach((inp, idx) => { inp.value = paste[idx] || ''; });
+                arr[Math.min(paste.length, 5)].focus();
+                e.preventDefault();
+            });
+        });
+
+        /* ── Geri sayım ── */
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            const el = document.getElementById('countdown');
+            let remaining = seconds;
+            timerInterval = setInterval(() => {
+                const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+                const s = String(remaining % 60).padStart(2, '0');
+                el.textContent = `${m}:${s}`;
+                if (--remaining < 0) {
+                    clearInterval(timerInterval);
+                    el.textContent = '00:00';
+                    document.getElementById('err2').textContent = 'Kod süresi doldu. Lütfen tekrar giriş yapın.';
+                    document.getElementById('err2').classList.add('show');
+                    document.getElementById('btnStep2').disabled = true;
+                }
+            }, 1000);
+        }
+
+        /* ── Hata göster ── */
+        function showErr(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add('show');
+        }
+        function clearErr(id) { document.getElementById(id).classList.remove('show'); }
+
+        /* ── ADIM 1 ── */
+        async function doStep1() {
+            clearErr('err1');
+            const pw = document.getElementById('adminPassword').value;
+            const btn = document.getElementById('btnStep1');
+            if (!pw) { showErr('err1', 'Şifre boş bırakılamaz.'); return; }
+
+            btn.disabled = true;
+            btn.textContent = 'Gönderiliyor…';
+
+            try {
+                const resp = await fetch(`${API}/step1`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pw }),
+                });
+                const data = await resp.json();
+
+                if (!resp.ok) { showErr('err1', data.error || 'Hata oluştu.'); return; }
+
+                // Adım 2'ye geç
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+                document.querySelectorAll('.otp-digit')[0].focus();
+                startTimer(300);
+
+            } catch (e) {
+                showErr('err1', 'Sunucuya bağlanılamadı.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Devam Et →';
+            }
+        }
+
+        /* ── ADIM 2 ── */
+        async function doStep2() {
+            clearErr('err2');
+            const digits = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
+            if (digits.length < 6) { showErr('err2', 'Tüm 6 haneyi doldurun.'); return; }
+
+            const btn = document.getElementById('btnStep2');
+            btn.disabled = true;
+            btn.textContent = 'Doğrulanıyor…';
+
+            try {
+                const resp = await fetch(`${API}/step2`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ otp: digits }),
+                });
+                const data = await resp.json();
+
+                if (!resp.ok) { showErr('err2', data.error || 'Hata oluştu.'); return; }
+
+                // Token sakla
+                localStorage.setItem('emlak_admin_token', data.token);
+                clearInterval(timerInterval);
+                btn.textContent = '✓ Yönlendiriliyor…';
+                window.location.href = 'http://127.0.0.1:8080/admin_interface/admin.html';
+
+            } catch (e) {
+                showErr('err2', 'Sunucuya bağlanılamadı.');
+            } finally {
+                if (document.getElementById('btnStep2').textContent !== '✓ Yönlendiriliyor…') {
+                    btn.disabled = false;
+                    btn.textContent = 'Giriş Yap ✓';
+                }
+            }
+        }
+
+        /* ── Geri dön ── */
+        function backToStep1() {
+            clearInterval(timerInterval);
+            clearErr('err2');
+            document.querySelectorAll('.otp-digit').forEach(i => i.value = '');
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminPassword').focus();
+        }
+
+        /* ── Enter tuşu desteği ── */
+        document.getElementById('adminPassword').addEventListener('keydown', e => {
+            if (e.key === 'Enter') doStep1();
+        });
+    </script>
+</body>
+
+</html>
